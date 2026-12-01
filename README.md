@@ -29,12 +29,7 @@ El resultado se genera en `dist/`.
 
 Opcional: define la variable de entorno `NODE_VERSION=20`.
 
-## Cuando `hetor.dev` esté en Cloudflare (hetor.dev/tools/qr)
+## hetor.dev/tools/qr
 
-Hoy la app se sirve en la raíz (`wrangler.jsonc`). Para moverla a `hetor.dev/tools/qr/`:
+`wrangler.jsonc` publica la app en `https://hetor.dev/tools/qr/` y la mantiene en su URL `workers.dev`. `worker.js` quita el prefijo antes de buscar cada archivo. No requiere variables ni cambios en el panel (Deploy command: `npx wrangler deploy`).
 
-1. En Cloudflare → Worker `qr` → Settings → Build: variable `VITE_BASE_PATH=/tools/qr/`
-   y Deploy command `npx wrangler deploy -c wrangler.domain.jsonc`.
-2. Lanza un nuevo despliegue. La ruta `hetor.dev/tools/qr*` tiene prioridad sobre el Worker de Hetor.
-
-Probar en local: `VITE_BASE_PATH=/tools/qr/ npm run build`.

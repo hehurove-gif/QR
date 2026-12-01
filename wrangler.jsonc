@@ -1,7 +1,11 @@
 {
   "name": "qr",
+  // También se publica en hetor.dev/tools/qr/ (la ruta tiene prioridad sobre el Worker "hetor").
+  "main": "./worker.js",
+  "routes": [{ "pattern": "hetor.dev/tools/qr*", "zone_name": "hetor.dev" }],
+  "workers_dev": true,
   "compatibility_date": "2026-11-01",
-  "assets": {
+  "assets": { "binding": "ASSETS", "run_worker_first": true,
     "directory": "./dist",
     "not_found_handling": "single-page-application"
   },
